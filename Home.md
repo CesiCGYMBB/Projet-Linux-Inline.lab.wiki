@@ -65,6 +65,19 @@ L'autre rôle du serveur est le DHCP qui est un service qui distribue des adress
 
 ### Serveur Web
 ### Pare-Feu / Passerelle 
+Puisque nous avons besoin de gérer plusieurs réseau au sein de l'infrastructure, nous avons décidé de mettre en place une machine PFSense avec 3 cartes réseau différentes faisant office de passerelle dans 3 réseaux :
+
+ 1. La première est interconnectée au réseau "Serveurs" sur le plan IP
+    192.168.10.0/24 et porte l'adresse 192.168.10.254
+ 2. La seconde est interconnectée au réseau "Utilisateurs" sur le plan
+    IP 10.10.10.0/24 et porte l'adresse 10.10.10.254
+ 3. La dernière est celle qui est connectée à Internet et permet aux 2
+    réseaux d'accéder à internet, elle portera l'IP publique de
+    l'entreprise.
+
+Les utilisateurs accèdent donc aux applications à travers ce pare-feu
+Ce dernier nous permettrait également de donner un accès aux serveurs depuis l'extérieur à l'aide des règles de NAT si l'entreprise en émet un jour le besoin C'est la solution que nous utilisons aujourd'hui pour gérer les serveurs à distance.
+
 ### Base de Données
 ### Annuaire
 ### Supervision
