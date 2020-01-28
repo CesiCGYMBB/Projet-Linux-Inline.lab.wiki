@@ -54,7 +54,7 @@ Gconf.inline.lab		| Gestion de configuration|1 vCPU  | 2Go  |20 Go |1 (LAN) |
 Repo.inline.lab		| Base de Données|1 vCPU  | 2Go  |40 Go |1 (LAN) |		
 
 ### Schéma d'infrastructure
-![Schéma d'infrastructure](https://imgur.com/SlpTwn2)
+![Schéma d'infrastructure](https://i.imgur.com/SlpTwn2.jpg)
 ## Procédures d'installation 
 ### Serveur de Nom / DHCP
 ### Serveur Web
