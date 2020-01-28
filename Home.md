@@ -157,6 +157,79 @@ Enfin, on redémarre :
  `service isc-dhcp-server restart`
 
 ### Serveur Web
+Nous avons choisi WordPress pour notre serveur WEB :
+
+Premièrement nous installons le package httpd :
+`sudo yum install httpd`
+
+Une fois l’installation terminée on démarre le service Apache avec la commande suivante : 
+
+`sudo systemctl start httpd.service`
+
+Puis nous ouvrons les ports nécessaires à l'accès du service :
+
+	sudo firewall-cmd --permanent --zone=public --add-service=http
+
+	sudo firewall-cmd --permanent --zone=public --add-service=https
+
+	sudo firewall-cmd --reload 
+
+On vérifie que l'ouverture de port à l'aide de la commande : 
+`sudo firewall-cmd –list-all`
+
+Et vérifier l'accès Web en accédant à l'adresse depuis une autre machine: 
+http://192.168.10.11
+
+Nous pouvons ainsi apercevoir la page Web par défaut d'Apache
+
+Nous mettons en place le démarrage du service apache au démarrage : 
+`sudo systemctl enable httpd.service`
+
+Nous pouvons ensuite passer à l'installation de PHP : 
+`sudo yum install php php-mysql`
+
+Lorsque le paquet est installé, on redémarre le service Web :
+`sudo systemctl restart httpd.service`
+
+Avant de mettre en place WordPress, il est indispensable d'installer un serveur de BDD 
+
+Nous pouvons ainsi passer à l'installation du serveur de Base de données ce référer à ce lien 
+
+Installation de WordPress :
+Pour commencer nous avons besoin d'installer le paquet php-gd :
+`sudo yum install php-gd`  
+Et s'il n'est pas présent, le paquet Wget et rsync :
+`sudo yum install wget`
+`sudo yum install rsync`
+
+On redémarre le service Apache : 
+`sudo service httpd restart`
+
+Ensuite, on télécharge le wordpress : 
+`wget http://wordpress.org/latest.tar.gz`
+
+On décompresse le fichier : 
+`tar xzvf latest.tar.gz`
+
+Puis on termine l'installation avec la commande : 
+`sudo rsync -avP ~/wordpress/ /var/www/html/`
+
+Rysnc va copier en toute sécurité tout le contenu du répertoire que vous avez décompressé vers la racine du document /var/www/html/
+Cependant, nous devons encore ajouter un dossier pour que WordPress stocke les fichiers téléchargés. Nous pouvons le faire avec la commande mkdir
+Nous devons maintenant attribuer les droits de propriété et les autorisations appropriés à nos fichiers et dossiers WordPress. Cela augmentera la sécurité tout en permettant à WordPress de fonctionner comme prévu.
+
+Avec la commande `sudo chown -R apache:apache /var/www/html/*`
+
+Configuration de WordPress : 
+On commence par vous déplacer dans le répertoire racine Apache où vous avez installé WordPress
+Avec la commande `cd /var/www/html`
+
+Le fichier de configuration principal utilisé par WordPress est appelé wp-config.php. Un exemple de fichier de configuration qui correspond le plus souvent aux paramètres dont nous avons besoin est inclus par défaut. Tout ce que nous avons à faire est de le copier dans l’emplacement par défaut du fichier de configuration afin que WordPress puisse reconnaître et utiliser le fichier :
+`cp wp-config-sample.php wp-config.php` 
+
+On va ensuite ouvrir le fichier de config et le modifier :
+`vim wp-config.php`
+Dans ce fichier nous allons indiquer le nom de la base de données, le nom de l’utilisateur et son mot de passe 
 ### Pare-Feu / Passerelle 
 Puisque nous avons besoin de gérer plusieurs réseau au sein de l'infrastructure, nous avons décidé de mettre en place une machine PFSense avec 3 cartes réseau différentes faisant office de passerelle dans 3 réseaux :
 
@@ -175,7 +248,7 @@ Ce dernier nous permettrait également de donner un accès aux serveurs depuis l
 ### Annuaire
 ### Supervision
 ### Sauvegarde
-### Gestion de configuration 
+### Gestion de configuration
 ### Dépôt de packages
 Puisques les serveurs n'ont pas accès à Internet, nous avons mis en place un serveur sur lequel tous nous téléchargeons la totalité des packages provenant de CentOS. Tous les serveurs téléchargent leur paquets directement depuis cette machine. 
 Afin de mettre en place ce serveur nous avons besoin de ces différents packages :
