@@ -133,6 +133,59 @@ Ce dernier nous permettrait également de donner un accès aux serveurs depuis l
 ### Supervision
 ### Sauvegarde
 ### Gestion de configuration 
+Puisque les serveurs n'ont pas accès à Internet, nous avons mis en place un serveur sur lequel tous nous téléchargeons la totalité des packages provenant de CentOS. Tous les serveurs téléchargent leur paquets directement depuis cette machine. 
+Afin de mettre en place ce serveur nous avons besoin de ces différents packages :
+ - Nginx
+ - Epel-Release
+ - createrepo
+ - yum-utils
+
+`yum install nginx`
+`yum install epel-release`
+`yum install createrepo`
+`yum install yum-utils`
+
+Nous pouvons ensuite démarrer le service Nginx et tester le serveur Web :
+`systemctl start nginx`
+`systemctl enable nginx`
+`systemctl status nginx`
+
+Puis on ouvre les ports du service nginx (80 et 443) au niveau du pare-feu du serveur afin de le rendre accessible depuis d'autres machines  :
+`firewall-cmd --zone=public --permanent --add-service=http`
+`firewall-cmd --zone=public --permanent --add-service=https`
+`firewall-cmd --reload`
+
+Nous arrivons donc sur la page par défaut de Nginx à l'aide de cette adresse : 
+`http://192.168.10.14`
+   
+On créé un dossier dans lequel nous stockons tous nos packages :
+`mkdir -p /var/www/html/repos/{base,centosplus,extras,updates}`
+
+Et nous lançons les commandes suivantes qui vont nous permettre de télécharger tous les packages de CentOS : 
+`reposync -g -l -d -m --repoid=base --newest-only --download-metadata --download_path=/var/www/html/repos/`
+`reposync -g -l -d -m --repoid=centosplus --newest-only --download-metadata --download_path=/var/www/html/repos/`
+`reposync -g -l -d -m --repoid=extras --newest-only --download-metadata --download_path=/var/www/html/repos/`
+`reposync -g -l -d -m --repoid=updates --newest-only --download-metadata --download_path=/var/www/html/repos/`
+
+Une fois tous les packages téléchargés nous pouvons créés les fichiers XML repodata qui contiennent les différentes informations des packages : 
+`createrepo -g comps.xml /var/www/html/repos/base/`
+`createrepo -g comps.xml /var/www/html/repos/centosplus/`
+`createrepo -g comps.xml /var/www/html/repos/extras/`
+`createrepo -g comps.xml /var/www/html/repos/updates/`
+
+Afin de les afficher sur la page Web, nous créons un virtualhost sur le service Web :
+
+`vim /etc/nginx/conf.d/repos.conf` 
+`server {
+	listen   80;
+server_name  repos.test.lab; 
+        root   /var/www/html/repos;
+        location / {
+                index  index.php index.html index.htm;
+                autoindex on;	#enable listing of directory index
+        }
+}`
+
 ### Dépôt de packages
 ## Procédures d'exploitation
 ### Serveur de Nom / DHCP
@@ -142,7 +195,7 @@ Ce dernier nous permettrait également de donner un accès aux serveurs depuis l
 ### Annuaire
 ### Supervision
 ### Sauvegarde
-### Gestion de configuration 
+### Gestion de configuration
 ### Dépôt de packages
 ## Sources 
 
