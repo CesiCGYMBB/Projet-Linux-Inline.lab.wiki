@@ -57,6 +57,12 @@ Repo.inline.lab		| Base de Données|1 vCPU  | 2Go  |40 Go |1 (LAN) |
 ![Schéma d'infrastructure](https://i.imgur.com/SlpTwn2.jpg)
 ## Procédures d'installation 
 ### Serveur de Nom / DHCP
+#### Description des Services
+Le serveur de nom sert créer et enregistrer des alias qui font correspondre des noms a des adresses IP et inversement. Dans notre cas, il sert a pouvoir communiquer entre nos serveurs en utilisant les noms d’hôtes.
+
+L'autre rôle du serveur est le DHCP qui est un service qui distribue des adresses IP a des clients sur une plage donné. Dans notre cas, la plage DHCP est de 10.10.10.1 à 10.10.10.253 avec un masque de sous-réseaux en 255.255.255.0 ou /24.
+#### Installation
+
 ### Serveur Web
 ### Pare-Feu / Passerelle 
 ### Base de Données
