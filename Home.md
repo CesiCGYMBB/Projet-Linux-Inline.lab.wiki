@@ -279,7 +279,7 @@ Ce fichier pourra être distribué par Ansible sur tous les serveurs
 
 On lance ensuite la commande suivante pour vérifier les repos YUM disponible sur la machine : 
 `yum repolist  all`
-Nous voyons ainsi que les lignes "local-base, local-centoslus, local-extras et local-updates"  
+Nous voyons ainsi que les lignes "local-base, local-centoplus, local-extras et local-updates"  
 
 ## Procédures d'exploitation
 ### Serveur de Nom / DHCP
