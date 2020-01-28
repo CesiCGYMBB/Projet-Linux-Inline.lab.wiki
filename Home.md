@@ -113,6 +113,49 @@ Il faut configurer le fichier **/var/named/zone.inline.lab** comme ceci :
     Gconf	        IN      A       192.168.10.15
     Repo	        IN      A       192.168.10.14
 
+Nous allons maintenant configuré le DHCP qui va nous servir a délivrer des adresses IP dans une plage avec le service **dhcp3-server** :
+
+    yum install dhcp3-server
+Nous nous plaçons ensuite dans le dossier  **/etc/default/** où se situe le fichier **isc-dhcp-server** et nous modifions la ligne **"INTERFACES"**:
+
+    vi /etc/default/isc-dhcp-server
+    
+    INTERFACES="ens33"
+
+> Note : Cette ligne sert a définir quel carte ethernet va etre utilisée
+
+Ensuite nous modifions le fichier suivant **/etc/dhcp/dhcpd.conf** :
+
+    subnet 10.10.10.0 netmask 255.255.255.0 {
+    range 10.10.10.1 172.18.0.254;
+    option domain-name-servers 192.168.10.12;
+    option domain-name "inline.lab";
+    option routers 192.168.10.254;
+    option broadcast-address 10.10.10.255;
+    default-lease-time 600;
+    max-lease-time 7200;
+    }
+    
+
+> subnet : Réseau dans lequel se situe la plage 
+
+> netmask : masque de sous-réseaux
+
+> range : étendu de la plage
+
+> option domain-name-servers : IP du serveur DNS
+
+> option domain-name : Nom de domaine
+
+> option routers : IP de la passerelle
+
+> default-lease-time : temps du bail par défaut en sec ( 600 sec = 10 min
+
+> max-lease-time : temps maximal du bail en sec ( 7200 = 120 min
+
+Enfin, on redémarre :
+ `service isc-dhcp-server restart`
+
 ### Serveur Web
 ### Pare-Feu / Passerelle 
 Puisque nous avons besoin de gérer plusieurs réseau au sein de l'infrastructure, nous avons décidé de mettre en place une machine PFSense avec 3 cartes réseau différentes faisant office de passerelle dans 3 réseaux :
