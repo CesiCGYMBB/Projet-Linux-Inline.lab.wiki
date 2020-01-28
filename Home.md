@@ -247,6 +247,37 @@ Ce dernier nous permettrait également de donner un accès aux serveurs depuis l
 ### Base de Données
 ### Annuaire
 ### Supervision
+Dans cette partie nous allons installer **Centreon** qui est notre solution de supervision.
+Dans un premier temps après avoir fait la configuration de base de notre serveur, nous executons la commande suivante en tant que **root**: 
+
+    curl -L https://raw.githubusercontent.com/centreon/centreon/master/unattended.sh | sh
+>Cette commande permet d’exécuter l'installation et aussi la configuration du système pour accepter **Centreon**.
+
+Ensuite, il suffit de se connecter sur la console Web qui se situe **http://192.168.10.10/centreon**
+La console Web permet de finir la configuration.
+Les trois premières pages, la configuration n'a pas besoin d’être modifiée. 
+Sur **la quatrième page**, il faut modifier des informations :
+
+![Page 5 de la configuration de centreon](https://i.imgur.com/8iIERoW.png)
+
+Pour les autres pages rien n'a besoin d'etre mofifié. Il suffit juste de cliquer sur **Next**
+Enfin à la **Page 8**, cliquer sur **Install** 
+L'installation du produit est donc terminé.
+Passons au lancement des service de centreon avec les commandes suivantes :
+
+  
+
+    systemctl start cbd
+    systemctl start centengine
+    systemctl start centcore
+    systemctl start centreontrapd
+Et à l'activation de ces services afin qu'ils soient lancer au démarrage de la machine :
+
+    systemctl enable centcore
+    systemctl enable centreontrapd
+    systemctl enable cbd
+    systemctl enable centengine
+    systemctl enable centreon
 ### Sauvegarde
 ### Gestion de configuration
 ### Dépôt de packages
