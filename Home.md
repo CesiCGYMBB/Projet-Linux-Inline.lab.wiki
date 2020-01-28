@@ -42,7 +42,7 @@ Vous retrouverez dans l'ordre :
 ### Machines Virtuelles
 	
  |Nom du Serveur  |Roles	| CPU	| RAM	| Disque | Adaptateur Réseau |
-|--|--|--|--|--|--|--|
+|--|--|--|--|--|--|
  DNS-DHCP.inline.lab	| DNS/DHCP 		|1 vCPU  | 2Go  |20 Go |1 (LAN)		|
  WordPress.inline.lab 	| Web			|1 vCPU  | 2Go  |20 Go |1 (LAN)		|
  PFSense.inline.lab	| Pare-Feu		|1 vCPU  | 2Go  |20 Go |2 (DMZ/LAN)	| 
