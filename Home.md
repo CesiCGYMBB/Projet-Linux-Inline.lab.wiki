@@ -177,7 +177,7 @@ Ce dernier nous permettrait également de donner un accès aux serveurs depuis l
 ### Sauvegarde
 ### Gestion de configuration 
 ### Dépôt de packages
-Les serveurs n'ont pas accès à Internet, nous avons mis en place un serveur sur lequel tous nous téléchargeons la totalité des packages provenant de CentOS. Tous les serveurs téléchargeront ensuite leur paquets directement depuis le serveur dépot. 
+Puisques les serveurs n'ont pas accès à Internet, nous avons mis en place un serveur sur lequel tous nous téléchargeons la totalité des packages provenant de CentOS. Tous les serveurs téléchargent leur paquets directement depuis cette machine. 
 Afin de mettre en place ce serveur nous avons besoin de ces différents packages :
  - Nginx
  - Epel-Release
@@ -239,6 +239,47 @@ Afin de les afficher sur la page Web, nous créons un virtualhost sur le service
                 autoindex on;	
         }
     }
+
+Nous pouvons maintenant relancer le service Nginx pour prendre en compte nos modifications.
+
+Puis tester le lien suivant : 
+http://repos.inline.lab
+
+Configuration du client : 
+Pour que les autres serveurs puissent télécharger les packages depuis notre repository local, il faut créér un fichier dans le répertoire "yum.repos.d"
+
+
+`vim /etc/yum.repos.d/local-repos.repo`
+
+	[local-base]
+	name=CentOS Base
+	baseurl=http://repos.inline.lab/base/
+	gpgcheck=0
+	enabled=1
+
+	[local-centosplus]
+	name=CentOS CentOSPlus
+	baseurl=http://repos.inline.lab/centosplus/
+	gpgcheck=0
+	enabled=1
+
+	[local-extras]
+	name=CentOS Extras
+	baseurl=http://repos.inline.lab/extras/
+	gpgcheck=0
+	enabled=1
+
+	[local-updates]
+	name=CentOS Updates
+	baseurl=http://repos.inline.lab/updates/
+	gpgcheck=0
+	enabled=1
+
+Ce fichier pourra être distribué par Ansible sur tous les serveurs
+
+On lance ensuite la commande suivante pour vérifier les repos YUM disponible sur la machine : 
+`yum repolist  all`
+Nous voyons ainsi que les lignes "local-base, local-centoslus, local-extras et local-updates"  
 
 ## Procédures d'exploitation
 ### Serveur de Nom / DHCP
