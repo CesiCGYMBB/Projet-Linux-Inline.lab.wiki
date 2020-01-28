@@ -63,6 +63,56 @@ Le serveur de nom sert créer et enregistrer des alias qui font correspondre des
 L'autre rôle du serveur est le DHCP qui est un service qui distribue des adresses IP a des clients sur une plage donné. Dans notre cas, la plage DHCP est de 10.10.10.1 à 10.10.10.253 avec un masque de sous-réseaux en 255.255.255.0 ou /24.
 #### Installation
 
+Dans un premier temps, il faut installer le paquets qui va permettre de configurer un serveur DNS :
+
+    sudo yum install bind9 bind-utils
+  Ensuite, nous configurons le fichier de configurations de bind9, **/etc/named.conf** :
+  
+
+    sudo vi /etc/named.conf
+    options {
+     directory "/var/named";
+    };
+    zone "." IN {
+	    type hint;	
+	    file "named.ca";
+	};
+
+    // /etc/named.conf
+    zone "inline.lab" {
+	    type master;
+	    file "zone.inline.lab"
+    };
+    
+    include "/etc/named.rfc1912.zones";
+Nous allons mettre les droits sur le fichier **/etc/named.conf** :
+
+    sudo chown root:named /etc/named.conf
+    sudo chmod 0640 /etc/named.conf
+Il faut configurer le fichier **/var/named/zone.inline.lab** comme ceci :
+
+    ; /var/named/zone.inline.lab
+	$TTL 86400
+    $ORIGIN inline.lab.
+    @ IN SOA DNS-DHCP.inline.lab. (
+       2019020801   ; sn
+            10800   ; refresh 
+              600   ; retry 
+          1814400   ; expiry 
+            10800   ; minimum 
+    ;
+    @       IN      NS      DNS-DHCP.inline.lab.
+     
+    DNS-DHCP   	IN      A       192.168.10.12
+    Wordpress	IN      A       192.168.10.11
+    PFSense	        IN      A       192.168.10.254
+    BDD		IN      A       192.168.10.13
+    IPA		IN      A       192.168.0.17
+    Centreon	IN      A       192.168.10.10
+    Save	        IN      A       192.168.10.16
+    Gconf	        IN      A       192.168.10.15
+    Repo	        IN      A       192.168.10.14
+
 ### Serveur Web
 ### Pare-Feu / Passerelle 
 Puisque nous avons besoin de gérer plusieurs réseau au sein de l'infrastructure, nous avons décidé de mettre en place une machine PFSense avec 3 cartes réseau différentes faisant office de passerelle dans 3 réseaux :
