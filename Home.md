@@ -355,6 +355,38 @@ Et à l'activation de ces services afin qu'ils soient lancer au démarrage de la
     systemctl enable centengine
     systemctl enable centreon
 ### Sauvegarde
+Pour les sauvegardes, nous avons decidé d'utiliser **rsync** et **crontab**
+#### Rsync 
+Le service Rsync permet de faire des transferts de fichier sur des serveurs distants, ce qui va nous permettre de sauvegarder les données des serveurs sur notre serveur de sauvegarde **Save.inline.lab**. Ce serveur servira de serveur de stockage ainsi que d’exécutant des scripts de sauvegarde.
+Le script qui sera executé sera : 
+
+    ???
+#### Crontab
+**Crontab** est un service qui pemet d'effectuer des taches a intervalle régulier notamment lancer des scripts. C'est pour cela que nous allons l'utiliser pour executer notre processus de sauvegarde quotidien.
+Tout d'abord il faut installer Crontab, étant donné que nous sommes sur Centos 7, nous l'installons grace à la commande :
+
+    yum install cronie 
+Puis nous configurons l'execution auto du script de sauvegarde : 
+
+    crontab -e 
+    00 23 * * * /root/scripts/backup.sh
+   >crontab -e : éditer les actions de **crontab**
+  
+ >Le format de la commande est sous forme de : `mm hh jj MM JJ action`
+  
+ >mm : minutes
+  
+ >hh : heures
+  
+ >jj : jour du mois
+  
+ >MM : mois 
+  
+ >JJ : Jours de la semaine
+  
+ >actions : commande exécuté
+  
+  **Crontab** exécutera donc le script **backup.sh** se touvant dans **/root/scripts/** tous les jours à **23:00**
 ### Gestion de configuration
 ### Dépôt de packages
 Puisques les serveurs n'ont pas accès à Internet, nous avons mis en place un serveur sur lequel tous nous téléchargeons la totalité des packages provenant de CentOS. Tous les serveurs téléchargent leur paquets directement depuis cette machine. 
