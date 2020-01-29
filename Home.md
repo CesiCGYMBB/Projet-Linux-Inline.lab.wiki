@@ -275,23 +275,23 @@ L'installation de FreeIPA est assez facile, en effet une commande est nécessair
 > -r : Realm Kerberos 
 > -hostname : nom complet du serveur
 
-   A la fin de l'installation, un fichier dans **/tmp** est reférencé sous la mention **Please add records in this file to your DNS system:** . 
+   A la fin de l'installation, un fichier dans **/tmp** est référencé sous la mention **Please add records in this file to your DNS system:** . 
    Ce fichier recense les entrée DNS a faire sur le serveur de noms afin de garantir le bon fonctionnement de notre serveur d'annuaire. Il suffit ainsi de copier son contenu dans le fichier de configuration **named.conf** sur le serveur de nom 
    Contenu du fichier: 
    
 
     _kerberos-master._tcp.inline.lab. 	86400 	IN SRV 0 100 88 ipa.inline.lab.
     _kerberos-master._udp.inline.lab. 	86400 	IN SRV 0 100 88 ipa.inline.lab.
-    _kerberos._tcp.inline.lab. 			86400 	IN SRV 0 100 88 ipa.inline.lab.
-    _kerberos._udp.inline.lab. 			86400 	IN SRV 0 100 88 ipa.inline.lab.
-    _kerberos.inline.lab. 				86400 	IN TXT "INLINE.LAB"
-    _kpasswd._tcp.inline.lab. 			86400 	IN SRV 0 100 464 ipa.inline.lab.
-    _kpasswd._udp.inline.lab. 			86400 	IN SRV 0 100 464 ipa.inline.lab.
-    _ldap._tcp.inline.lab. 				86400 	IN SRV 0 100 389 ipa.inline.lab.
-    _ntp._udp.inline.lab. 				86400 	IN SRV 0 100 123 ipa.inline.lab.
-    ipa-ca.inline.lab. 					86400 	IN A 192.168.10.12
+    _kerberos._tcp.inline.lab. 		86400 	IN SRV 0 100 88 ipa.inline.lab.
+    _kerberos._udp.inline.lab. 		86400 	IN SRV 0 100 88 ipa.inline.lab.
+    _kerberos.inline.lab. 		        86400 	IN TXT "INLINE.LAB"
+    _kpasswd._tcp.inline.lab. 		86400 	IN SRV 0 100 464 ipa.inline.lab.
+    _kpasswd._udp.inline.lab. 		86400 	IN SRV 0 100 464 ipa.inline.lab.
+    _ldap._tcp.inline.lab. 		        86400 	IN SRV 0 100 389 ipa.inline.lab.
+    _ntp._udp.inline.lab. 		        86400 	IN SRV 0 100 123 ipa.inline.lab.
+    ipa-ca.inline.lab. 			86400 	IN A 192.168.10.12
 
-Enfin on verifie que le serveur fonctionne bien. Lors du lancement des commandes on doit obtenir :
+Enfin on vérifie que le serveur fonctionne bien. Lors du lancement des commandes on doit obtenir :
 *Commande 1 :*
    
 
@@ -324,7 +324,7 @@ En finalité, nous avons maintenant accès a la console WEB qui se situe sur **h
 
 ### Supervision
 Dans cette partie nous allons installer **Centreon** qui est notre solution de supervision.
-Dans un premier temps après avoir fait la configuration de base de notre serveur, nous executons la commande suivante en tant que **root**: 
+Dans un premier temps après avoir fait la configuration de base de notre serveur, nous exécutons la commande suivante en tant que **root**: 
 
     curl -L https://raw.githubusercontent.com/centreon/centreon/master/unattended.sh | sh
 >Cette commande permet d’exécuter l'installation et aussi la configuration du système pour accepter **Centreon**.
@@ -336,10 +336,10 @@ Sur **la quatrième page**, il faut modifier des informations :
 
 ![Page 5 de la configuration de centreon](https://i.imgur.com/OCnj6qS.png)
 
-Pour les autres pages rien n'a besoin d'etre mofifié. Il suffit juste de cliquer sur **Next**
+Pour les autres pages rien n'a besoin d’être modifié. Il suffit juste de cliquer sur **Next**
 Enfin à la **Page 8**, cliquer sur **Install** 
-L'installation du produit est donc terminé.
-Passons au lancement des service de centreon avec les commandes suivantes :
+L'installation du produit est donc terminée.
+Passons au lancement des service de Centreon avec les commandes suivantes :
 
   
 
