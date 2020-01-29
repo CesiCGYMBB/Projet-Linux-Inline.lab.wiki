@@ -48,7 +48,7 @@ Vous retrouverez dans l'ordre :
  PFSense.inline.lab	| Pare-Feu		|1 vCPU  | 2Go  |20 Go |2 (DMZ/LAN)	| 
  BBD.inline.lab		| Base de Données|1 vCPU  | 2Go  |20 Go |1 (LAN) |	
  IPA.inline.lab		| Annuaire|1 vCPU  | 2Go  |20 Go |1 (LAN) |	
- Nagios.inline.lab		| Supervision|1 vCPU  | 2Go  |20 Go |1 (LAN) |	
+ Centreon.inline.lab		| Supervision|1 vCPU  | 2Go  |20 Go |1 (LAN) |	
  Save.inline.lab		| Sauvegarde|1 vCPU  | 2Go  |20 Go (OS) + 100 Go (Sauvegarde) |1 (LAN) |	
 Gconf.inline.lab		| Gestion de configuration|1 vCPU  | 2Go  |20 Go |1 (LAN) |		
 Repo.inline.lab		| Base de Données|1 vCPU  | 2Go  |40 Go |1 (LAN) |		
@@ -246,6 +246,82 @@ Ce dernier nous permettrait également de donner un accès aux serveurs depuis l
 
 ### Base de Données
 ### Annuaire
+Le serveur d'annuaire que nous allons installer sert a référencé les serveurs ainsi que les utilisateurs. Ces derniers peuvent être référencé dans des groupes qui vont donner des droits spécifique.
+Dans un premier temps nous allons etablir les configurations de base pour que le serveur accepte l'installation de notre solution **FreeIPA**.
+#### Prérequis
+Tout d'abord, dans le fichier **/etc/hosts** nous allons référencé l'IP de notre serveur ainsi que son nom en ajoutant la ligne suivante: 
+
+    192.168.10.12 ipa.inline.lab ipa
+Ensuite, nous devons configurer le pare-feu du serveur en autorisant certains ports, nous tapons donc les commande suivante :
+
+    firewall-cmd --permanent --add-port={80/tcp,443/tcp,389/tcp,636/tcp,88/tcp,464/tcp,53/tcp,88/udp,464/udp,53/udp,123/udp}
+    firewall-cmd --reload
+Nous avons aussi besoin d'installer le service **rng-tools** ainsi que de le démarrer et l'activer :
+
+    yum install rng-tools
+    systemctl start rngd
+    systemctl enable rngd
+    yum install ipa-server ipa-server-dns
+#### Installation et configuration
+L'installation de FreeIPA est assez facile, en effet une commande est nécessaire pour l'effectuer : 
+
+    ipa-server-install -U -p MDPDIRMAN -a MDPADMIN --ip-address=192.168.10.12 -n inline.lab -r INLINE.LAB --hostname=ipa.inline.lab
+
+> -U : Sans intervention de l'utilisateur
+> -p : mot de passe du directory manager
+> -a : mot de passe de l'administrateur
+> -ip-address : Adresse IP du serveur
+> -n : Domaine géré par FreeIPA
+> -r : Realm Kerberos 
+> -hostname : nom complet du serveur
+
+   A la fin de l'installation, un fichier dans **/tmp** est reférencé sous la mention **Please add records in this file to your DNS system:** . 
+   Ce fichier recense les entrée DNS a faire sur le serveur de noms afin de garantir le bon fonctionnement de notre serveur d'annuaire. Il suffit ainsi de copier son contenu dans le fichier de configuration **named.conf** sur le serveur de nom 
+   Contenu du fichier: 
+   
+
+    _kerberos-master._tcp.inline.lab. 	86400 	IN SRV 0 100 88 ipa.inline.lab.
+    _kerberos-master._udp.inline.lab. 	86400 	IN SRV 0 100 88 ipa.inline.lab.
+    _kerberos._tcp.inline.lab. 			86400 	IN SRV 0 100 88 ipa.inline.lab.
+    _kerberos._udp.inline.lab. 			86400 	IN SRV 0 100 88 ipa.inline.lab.
+    _kerberos.inline.lab. 				86400 	IN TXT "INLINE.LAB"
+    _kpasswd._tcp.inline.lab. 			86400 	IN SRV 0 100 464 ipa.inline.lab.
+    _kpasswd._udp.inline.lab. 			86400 	IN SRV 0 100 464 ipa.inline.lab.
+    _ldap._tcp.inline.lab. 				86400 	IN SRV 0 100 389 ipa.inline.lab.
+    _ntp._udp.inline.lab. 				86400 	IN SRV 0 100 123 ipa.inline.lab.
+    ipa-ca.inline.lab. 					86400 	IN A 192.168.10.12
+
+Enfin on verifie que le serveur fonctionne bien. Lors du lancement des commandes on doit obtenir :
+*Commande 1 :*
+   
+
+     kinit admin
+*Résultat 1 :*
+ 
+
+       Password for admin@INLINE.LAB:
+
+*Commande 2 :*
+
+    ipa user-find admin
+*Resultat 2 :*
+
+        --------------
+    1 user matched
+    --------------
+    User login: admin
+    Last name: Administrator
+    Home directory: /home/admin
+    Login shell: /bin/bash
+    Principal alias: admin@INLINE.LAB
+    UID: 407200000
+    GID: 407200000
+    Account disabled: False
+    ----------------------------
+    Number of entries returned 1
+    ----------------------------
+En finalité, nous avons maintenant accès a la console WEB qui se situe sur **https://ipa.inline.lab**
+
 ### Supervision
 Dans cette partie nous allons installer **Centreon** qui est notre solution de supervision.
 Dans un premier temps après avoir fait la configuration de base de notre serveur, nous executons la commande suivante en tant que **root**: 
