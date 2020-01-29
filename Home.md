@@ -237,6 +237,27 @@ On va ensuite ouvrir le fichier de config et le modifier :
 
 `vim wp-config.php`
 Dans ce fichier nous allons indiquer le nom de la base de données, le nom de l’utilisateur et son mot de passe 
+
+On peut également accéder à la page d'installation de WordPress en accédant à la page web wpadmin.php 
+
+Il suffit d'y renseigner les informations demandées, premièrement la création d'un compte pour se logguer sur la page d'administration de WordPress
+
+![](https://i.imgur.com/7eSelC8.png)
+
+Ensuite, nous renseignons l'emplacement de la base de données: 
+
+![](https://i.imgur.com/aq7DWHn.png).
+
+Puis lancer l'installation :
+
+![](https://i.imgur.com/J1KMlc4.png)
+
+La page se recharge et nous pouvons nous y connecter avec le login entré au début de l'installation 
+
+![](https://i.imgur.com/lYfegmT.png)
+
+
+
 ### Pare-Feu / Passerelle 
 Puisque nous avons besoin de gérer plusieurs réseau au sein de l'infrastructure, nous avons décidé de mettre en place une machine PFSense avec 3 cartes réseau différentes faisant office de passerelle dans 3 réseaux :
 
