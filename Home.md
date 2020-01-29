@@ -547,13 +547,27 @@ L'annuaire IPA permet de gérer les droits sur des hôtes distants. Ces derniers
 
 
 Ainsi lorsqu'un de nos autres serveur est intégrer au domaines inline.lab, nous pouvons passer au autorisation des utilisateurs a se connecter aux hôtes.
+
 Par défaut tous le utilisateurs ont le droits d’accéder a tous les hôtes. Cependant, nous ne voulons pas que tous les utilisateurs accèdent aux serveurs par exemple donc il faut créer une nouvelle règle qui va nous permettre de filtrer l’accès au serveur seulement sur certains utilisateurs ou groupe d'utilisateurs.
+
 Pour cela nous allons nous mettre dans le menu **"Policy"** ou se trouve le sous menu **"### Host Based Access Control"** qui va nous permettre de faires des règles de controle d'accès.
 D'ici, on clique sur **"Add"** qui nous ouvrira une fenetre intégré nous demandant le nom de la regle (Ce champ est requis), puis il faut cliquer sur **"Add and Edit"**.
 Dans la fenetre, il y a les trois catégories suivantes :
+
 **Who** : A qui nous donnons les droits
+
 **Accessing** : Sur quel(s) hôte(s)
+
 **Via Service** : et quel(s) service(s)
+
+Si on prend l'exemple d'utilisateurs classique voulant se connecter a un poste en SSH, la parametrage serait le suivant :
+
+**Who** :  **Users Groups** > Selectionner **Users**
+
+**Accessing** : **Hosts Groups** > Selectionner **Computer**
+
+**Via Service** : **Service** > Selectionner **sshd**
+
 
 ### Supervision
 Nous allons voir maintenant comment ajouter de nouveaux hôtes :
