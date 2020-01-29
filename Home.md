@@ -20,7 +20,6 @@ Vous retrouverez dans l'ordre :
 	* [Annuaire](#Annuaire)
 	* [Supervision](#Supervision)
 	* [Sauvegarde](#Sauvegarde)
-	* [Gestion de configuration](#Gestion-de-configuration)
 	* [Dépôt de packages](#Dépôt-de-packages)
  4. [Procédures d'exploitation](#proc%C3%A9dures-dexploitation)
 	* [Serveur de Nom / DHCP](#Serveur-de-Nom--DHCP-1)
@@ -30,13 +29,8 @@ Vous retrouverez dans l'ordre :
 	* [Annuaire](#Annuaire-1)
 	* [Supervision](#Supervision-1)
 	* [Sauvegarde](#Sauvegarde-1)
-	* [Gestion de configuration](#Gestion-de-configuration-1)
 	* [Dépôt de packages](#Dépôt-de-packages-1)
  5. [Sources](#sources)
- 6. A compléter
- 7. A compléter
- 8. A compléter
-
 
 ## Ressources Utilisées
 ### Machines Virtuelles
