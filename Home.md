@@ -258,7 +258,7 @@ La console Web permet de finir la configuration.
 Les trois premières pages, la configuration n'a pas besoin d’être modifiée. 
 Sur **la quatrième page**, il faut modifier des informations :
 
-![Page 5 de la configuration de centreon](https://i.imgur.com/8iIERoW.png)
+![Page 5 de la configuration de centreon](https://i.imgur.com/OCnj6qS.png)
 
 Pour les autres pages rien n'a besoin d'etre mofifié. Il suffit juste de cliquer sur **Next**
 Enfin à la **Page 8**, cliquer sur **Install** 
@@ -392,6 +392,33 @@ Nous voyons ainsi que les lignes "local-base, local-centoplus, local-extras et l
 ### Base de Données
 ### Annuaire
 ### Supervision
+Nous allons voir maintenant comment ajouter de nouveaux hôtes :
+1.  Il faut tout d'abord installer un plugin qui va prendre en charge la supervision des systèmes Linux avec le protocole SNMP.
+![Ajout du Pack Linux SNMP](https://i.imgur.com/OHIL75z.png)
+2. Il Faut ensuite aller dans **Configurations** -> **Hosts** -> **Hosts** et ajouter un serveur grâce à **Add**. Ensuite il faut renseigner les infos comme ci dessous dans la capture d'écran:
+![Page de configurations Hosts](https://i.imgur.com/1GH929d.png)
+3. Puis nous allons configurer le contrôle du trafic réseaux de l’hôte ajouté précédemment:
+![Configuration trafic réseaux](https://i.imgur.com/2vcxvlz.png)
+4. Notre hôte a bien été ajouté et configuré. Lorsque nous allons sur la page des statuts des hôtes, nous voyons tous les services configuré: ![Resulta Hotes BDD](https://i.imgur.com/mxT6UpS.png)
+
+Tableau récapitulatif des services superviser par **Centreon**:
+
+|Serveur |Services controlés  |
+|--|--|
+|DHCP-DNS | bind9 / isc-dhcp-server |
+|WordPress | httpd |
+|PFSense |  |
+|BDD | MariaDB |
+|IP A | ipa-server |
+|Gconf | ansible |
+|Repo | Nginx |
+>Sur tous les serveurs les services suivants sont superviser :
+>* CPU
+>* RAM
+>* DISK
+>* Trafic réseaux
+>* Uptime
+>* Ping
 ### Sauvegarde
 ### Gestion de configuration
 ### Dépôt de packages
