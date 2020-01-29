@@ -51,7 +51,7 @@ Vous retrouverez dans l'ordre :
  Centreon.inline.lab		| Supervision|1 vCPU  | 2Go  |20 Go |1 (LAN) |	
  Save.inline.lab		| Sauvegarde|1 vCPU  | 2Go  |20 Go (OS) + 100 Go (Sauvegarde) |1 (LAN) |	
 Gconf.inline.lab		| Gestion de configuration|1 vCPU  | 2Go  |20 Go |1 (LAN) |		
-Repo.inline.lab		| Base de Données|1 vCPU  | 2Go  |40 Go |1 (LAN) |		
+Repos.inline.lab		| Base de Données|1 vCPU  | 2Go  |40 Go |1 (LAN) |		
 
 ### Schéma d'infrastructure
 ![Schéma d'infrastructure](https://i.imgur.com/SlpTwn2.jpg)
@@ -111,7 +111,7 @@ Il faut configurer le fichier **/var/named/zone.inline.lab** comme ceci :
     Centreon	IN      A       192.168.10.10
     Save	        IN      A       192.168.10.16
     Gconf	        IN      A       192.168.10.15
-    Repo	        IN      A       192.168.10.14
+    Repos	        IN      A       192.168.10.14
 
 Nous allons maintenant configuré le DHCP qui va nous servir a délivrer des adresses IP dans une plage avec le service **dhcp3-server** :
 
@@ -591,7 +591,7 @@ Tableau récapitulatif des services superviser par **Centreon**:
 |BDD | MariaDB |
 |IP A | ipa-server |
 |Gconf | ansible |
-|Repo | Nginx |
+|Repos | Nginx |
 >Sur tous les serveurs les services suivants sont superviser :
 >* CPU
 >* RAM
