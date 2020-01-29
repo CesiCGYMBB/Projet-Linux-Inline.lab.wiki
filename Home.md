@@ -400,7 +400,7 @@ Puis nous configurons l'execution auto du script de sauvegarde :
  >actions : commande exécuté
   
   **Crontab** exécutera donc le script **backup.sh** se touvant dans **/root/scripts/** tous les jours à **23:00**
-### Gestion de configuration
+
 ### Dépôt de packages
 Puisques les serveurs n'ont pas accès à Internet, nous avons mis en place un serveur sur lequel tous nous téléchargeons la totalité des packages provenant de CentOS. Tous les serveurs téléchargent leur paquets directement depuis cette machine. 
 Afin de mettre en place ce serveur nous avons besoin de ces différents packages :
@@ -503,7 +503,9 @@ Pour que les autres serveurs puissent télécharger les packages depuis notre re
 Ce fichier pourra être distribué par Ansible sur tous les serveurs
 
 On lance ensuite la commande suivante pour vérifier les repos YUM disponible sur la machine : 
+
 `yum repolist  all`
+
 Nous voyons ainsi que les lignes "local-base, local-centoplus, local-extras et local-updates"  
 
 ## Procédures d'exploitation
