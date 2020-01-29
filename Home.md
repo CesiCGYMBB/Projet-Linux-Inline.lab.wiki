@@ -510,6 +510,30 @@ Nous voyons ainsi que les lignes "local-base, local-centoplus, local-extras et l
 
 ## Procédures d'exploitation
 ### Serveur de Nom / DHCP
+#### Ajout de nouveaux hôtes dans le DNS
+Par défaut, grace à l'annuaire ainsi qu'au serveur DNS, les noms d'hotes sont directement enregistrer. Cenpendant dans le cas ou cela ne serait pas le cas, nous pouvons faire de cette façon ;
+1. Se rendre dans le fichier de configuration **/var/named/zone.inline.lab**
+2. Ajouter une ligne avec la syntaxe suivante :
+ 
+`[nom_d'hôte]	IN	A	[adresse_ip]`
+
+3. redémarrer le service  **named** :
+  
+`systemctl restart named`
+
+#### Ajout d'une nouvelle plage d'adresses IP
+Pour rajouter une plage d'adresse, il est nécessaire de modifier **/etc/dhcp/dhcpd.conf** de la facon suivante : 
+
+    subnet [adresse_réseaux] netmask [masque_de_sous_réseaux] {
+    range [1ere_IP] [Dern_IP];
+    option domain-name-servers [IP_DNS];
+    option domain-name "inline.lab";
+    option routers [Passerelle];
+    option broadcast-address 10.10.10.255;
+    default-lease-time 600;
+    max-lease-time 7200;
+    }
+
 ### Serveur Web
 ### Pare-Feu / Passerelle 
 ### Base de Données
@@ -517,10 +541,15 @@ Nous voyons ainsi que les lignes "local-base, local-centoplus, local-extras et l
 Pour l'exploitation, nous allons voir comment faire pour ajouter un utilisateur ainsi qu'un groupe dans la console Web.
 #### Ajout d'un utilisateur
 Pour ajouter un utilisateur, il faut se situer dans le menu **Identity** > cliquer sur **"Add"** > **"Users"**, puis remplir les champs : 
-User login : Nom d'utilisateurs
-First name : Prénom de l'utilisateurs
-Last name : Nom de famille de l'utilisateur
-Password : mot de passe de l'utilisateur
+
+**User login** : Nom d'utilisateur
+
+**First name**: Prénom de l'utilisateur
+
+**Last name** : Nom de famille de l'utilisateur
+
+**Password** : mot de passe de l'utilisateur
+
 > Le prénom ainsi que le nom de famille sont obligatoire pour la création d'un utilisateur
 
 > Le mot de passe devra être changer lots de la première connexion par défaut 
@@ -599,6 +628,29 @@ Tableau récapitulatif des services superviser par **Centreon**:
 >* Trafic réseaux
 >* Uptime
 >* Ping
+### Sauvegarde
+Pour modifier **backup.sh**, il faut aller le modifier dans son dossier **/root/scripts/**. De la on peut ajouter des options, des hotes, des actions au script. 
+
+Pour une sauvegarde immediate : `/root/scripts/backup.sh`
+
+Pour programmer une autre execution automatique du script :
+
+    crontab -e
+    mm hh jj MM JJ action`
+   > Où :
+
+   >mm : minutes
+
+   >hh : heures
+
+   >jj : jour du mois
+
+   >MM : mois 
+
+   >JJ : Jours de la semaine
+
+   >action : commande exécuté
+
 ### Dépôt de packages
 ## Sources 
 
