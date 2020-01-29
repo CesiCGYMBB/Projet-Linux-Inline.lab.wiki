@@ -718,5 +718,24 @@ Pour programmer une autre execution automatique du script :
    >action : commande exécuté
 
 ### Dépôt de packages
+
+Afin de mettre à jour la base régulièrement, nous avons mis en place une crontab qui s'exécutera tous les jours :
+`vim /etc/cron.daily/update-localrepos`
+
+	#!/bin/bash
+	##specify all local repositories in a single variable
+	LOCAL_REPOS=”base centosplus extras updates”
+	##a loop to update repos one at a time 
+	for REPO in ${LOCAL_REPOS}; do
+	reposync -g -l -d -m --repoid=$REPO --newest-only --download-metadata --download_path=/var/www/html/repos/
+	createrepo -g comps.xml /var/www/html/repos/$REPO/  
+	done
+
+Puis on y ajoute les permissions du script : 
+
+`chmod 755 /etc/cron.daily/update-localrepos`
+
+La base de package seront donc synchronisée chaque jour avec les dépots officels
+
 ## Sources 
 
