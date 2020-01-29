@@ -3,7 +3,7 @@
 
 ## Introduction 
 
-La société Avocat Inline souhaite renouvelé son infrastructure informatique afin d'évoluer. Ils nous ont donc missionné pour proposer une solution qui pourrait leur permettre cette évolution de leur réseau professionnel ainsi que de leur clientèle.
+La société Avocat Inline souhaite renouveler son infrastructure informatique afin d'évoluer. Ils nous ont donc missionné pour proposer une solution qui pourrait leur permettre cette évolution de leur réseau professionnel ainsi que de leur clientèle.
 
 Le document suivant détaille donc l'infrastructure proposé ainsi que la configuration de cette dernière.
 Vous retrouverez dans l'ordre :
@@ -122,7 +122,7 @@ Nous nous plaçons ensuite dans le dossier  **/etc/default/** où se situe le fi
     
     INTERFACES="ens33"
 
-> Note : Cette ligne sert a définir quel carte ethernet va etre utilisée
+> Note : Cette ligne sert a définir quel carte ethernet va être utilisée
 
 Ensuite nous modifions le fichier suivant **/etc/dhcp/dhcpd.conf** :
 
