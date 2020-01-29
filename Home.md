@@ -57,7 +57,7 @@ Le serveur de nom sert créer et enregistrer des alias qui font correspondre des
 L'autre rôle du serveur est le DHCP qui est un service qui distribue des adresses IP a des clients sur une plage donné. Dans notre cas, la plage DHCP est de 10.10.10.1 à 10.10.10.253 avec un masque de sous-réseaux en 255.255.255.0 ou /24.
 #### Installation
 
-Dans un premier temps, il faut installer le paquets qui va permettre de configurer un serveur DNS :
+Dans un premier temps, il faut installer le paquet qui va permettre de configurer un serveur DNS :
 
     sudo yum install bind9 bind-utils
   Ensuite, nous configurons le fichier de configurations de bind9, **/etc/named.conf** :
@@ -133,7 +133,7 @@ Ensuite nous modifions le fichier suivant **/etc/dhcp/dhcpd.conf** :
 
 > subnet : Réseau dans lequel se situe la plage 
 
-> netmask : masque de sous-réseaux
+> netmask : masque de sous-réseau
 
 > range : étendu de la plage
 
