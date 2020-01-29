@@ -252,6 +252,57 @@ Les utilisateurs accèdent donc aux applications à travers ce pare-feu
 Ce dernier nous permettrait également de donner un accès aux serveurs depuis l'extérieur à l'aide des règles de NAT vers le serveur de rebond si l'entreprise en émet un jour le besoin C'est la solution que nous utilisons aujourd'hui pour gérer les serveurs à distance.
 
 ### Base de Données
+Après avoir modifié le hostname du serveur avec la commande 
+
+
+	hostnamectl set-hostname bdd.inline.lab
+
+On peut configurer le serveur de base de données avec la commande suivante :
+
+	sudo yum install mariadb-server mariadb
+
+On démarre MariaBd avec la commande et on vérifie son statut avec les commandes
+
+
+	sudo systemctl start mariadb
+	systemctl status mariadb.service
+
+Mariadb propose un script perrmettant de sécuriser la base, on l'exécute à l'aide de cette commande :
+
+	Avec la commande sudo mysql_secure_installation
+
+J’active le service de façon récurrente
+	
+	sudo systemctl enable mariadb.service
+
+Puis On se connecte à la bdd avec la commande 
+	
+	mysql -u root -p
+
+On crée la base de données et on vérifie qu’elle existe 
+	
+	Create database « WPBDD » projetlinux 
+
+puis 
+
+	Show databases ;
+
+On crée un utilisateur qui aura accès à la base de données créée et on lui donne un mot de passe 
+
+	CREATE USER wordpress@192.168.10.11 IDENTIFIED BY 'tgbyhn123';
+
+Puis on donne l’accès à cette base de donnée à l’utilisateur avec la commande :
+
+	GRANT ALL PRIVILEGES ON WPBDD.* TO wordpress@192.168.10.11 IDENTIFIED BY 'tgbyhn123';
+
+On met a jour les modifications apportées à l'utilisateur avec la commande :
+
+	FLUSH PRIVILEGES;
+
+Puis on peut sortir de la console de la base de données :
+
+	exit
+
 ### Annuaire
 Le serveur d'annuaire que nous allons installer sert a référencé les serveurs ainsi que les utilisateurs. Ces derniers peuvent être référencé dans des groupes qui vont donner des droits spécifique.
 Dans un premier temps nous allons etablir les configurations de base pour que le serveur accepte l'installation de notre solution **FreeIPA**.
