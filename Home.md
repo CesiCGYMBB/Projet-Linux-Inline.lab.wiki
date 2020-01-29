@@ -512,6 +512,49 @@ Nous voyons ainsi que les lignes "local-base, local-centoplus, local-extras et l
 ### Pare-Feu / Passerelle 
 ### Base de Données
 ### Annuaire
+Pour l'exploitation, nous allons voir comment faire pour ajouter un utilisateur ainsi qu'un groupe dans la console Web.
+#### Ajout d'un utilisateur
+Pour ajouter un utilisateur, il faut se situer dans le menu **Identity** > cliquer sur **"Add"** > **"Users"**, puis remplir les champs : 
+User login : Nom d'utilisateurs
+First name : Prénom de l'utilisateurs
+Last name : Nom de famille de l'utilisateur
+Password : mot de passe de l'utilisateur
+> Le prénom ainsi que le nom de famille sont obligatoire pour la création d'un utilisateur
+
+> Le mot de passe devra être changer lots de la première connexion par défaut 
+#### Ajout d'un groupe 
+L'ajout d'un groupe se fait sous le meme menu que l'ajout d'utilisateurs, c'est a dire **"Identity"**>**"Add"**> **"Group"**, seul le champ du nom de groupe est requis.
+
+Pour ajouter un utilisateur a un groupe il faut se mettre dans le menu du group et cliquer sur **"Add"**, Les utilisateurs disponible apparaissent, il suffit ensuite de les sélectionner et de valider.
+#### Politique de sécurité
+L'annuaire IPA permet de gérer les droits sur des hôtes distants. Ces derniers ont besoin d'avoir installer un client IPA :
+
+    yum install ipa-client
+    ipa-client-install -U --domain=inline.lab --realm=INLINE.LAB --server=ipa.inline.lab --mkhomedir -p admin -w MDPADMIN
+> -U : Sans besoin de l'utilisateur
+
+> -domain : domaine a rejoindre 
+
+> -realm : nom kerberos 
+
+> -server : contrôleur de domaine
+
+> -mkhomedir : création automatique du dossier /home
+
+> -p : utilisateur autorisé a intégrer des hôtes
+
+> -w : mot de passe de l'utilisateur autorisé a intégrer des hôtes
+
+
+Ainsi lorsqu'un de nos autres serveur est intégrer au domaines inline.lab, nous pouvons passer au autorisation des utilisateurs a se connecter aux hôtes.
+Par défaut tous le utilisateurs ont le droits d’accéder a tous les hôtes. Cependant, nous ne voulons pas que tous les utilisateurs accèdent aux serveurs par exemple donc il faut créer une nouvelle règle qui va nous permettre de filtrer l’accès au serveur seulement sur certains utilisateurs ou groupe d'utilisateurs.
+Pour cela nous allons nous mettre dans le menu **"Policy"** ou se trouve le sous menu **"### Host Based Access Control"** qui va nous permettre de faires des règles de controle d'accès.
+D'ici, on clique sur **"Add"** qui nous ouvrira une fenetre intégré nous demandant le nom de la regle (Ce champ est requis), puis il faut cliquer sur **"Add and Edit"**.
+Dans la fenetre, il y a les trois catégories suivantes :
+**Who** : A qui nous donnons les droits
+**Accessing** : Sur quel(s) hôte(s)
+**Via Service** : et quel(s) service(s)
+
 ### Supervision
 Nous allons voir maintenant comment ajouter de nouveaux hôtes :
 1.  Il faut tout d'abord installer un plugin qui va prendre en charge la supervision des systèmes Linux avec le protocole SNMP.
@@ -540,8 +583,6 @@ Tableau récapitulatif des services superviser par **Centreon**:
 >* Trafic réseaux
 >* Uptime
 >* Ping
-### Sauvegarde
-### Gestion de configuration
 ### Dépôt de packages
 ## Sources 
 
