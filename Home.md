@@ -436,7 +436,7 @@ Et à l'activation de ces services afin qu'ils soient lancer au démarrage de la
 ### Sauvegarde
 Pour les sauvegardes, nous avons decidé d'utiliser **rsync** et **crontab** puis nous avons créé un script permettant d'effectuer la sauvegarde.
 #### Rsync 
-Le service Rsync permet de faire des transferts de fichier sur des serveurs distants, ce qui va nous permettre de sauvegarder les données des serveurs sur notre serveur de sauvegarde **Save.inline.lab**. Ce serveur servira de serveur de stockage ainsi que d’exécutant des scripts de sauvegarde.
+Le service Rsync permet de faire des transferts de fichier sur des serveurs distants, ce qui va nous permettre de sauvegarder les données des serveurs sur notre serveur de sauvegarde **Save.inline.lab**. 
 Le script qui sera executé sera : 
 
 	#!/bin/bash
