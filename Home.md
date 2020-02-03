@@ -746,6 +746,9 @@ Tableau récapitulatif des services superviser par **Centreon**:
 >* Ping
 ### Sauvegarde
 Pour modifier **backup.sh**, il faut aller le modifier dans son dossier **/root/scripts/**. De la on peut ajouter des options, des hotes, des actions au script. 
+Si nous souhaitons changer les répertoires de sauvegarde, nous pouvons modifier la variable `$backuptarget`.
+
+Si nous souhaitons changer le serveur de destination de sauvegarde, nous modifions la variable `$iptarget`.
 
 Pour une sauvegarde immediate : `/root/scripts/backup.sh`
 
