@@ -434,12 +434,62 @@ Et à l'activation de ces services afin qu'ils soient lancer au démarrage de la
     systemctl enable centengine
     systemctl enable centreon
 ### Sauvegarde
-Pour les sauvegardes, nous avons decidé d'utiliser **rsync** et **crontab**
+Pour les sauvegardes, nous avons decidé d'utiliser **rsync** et **crontab** puis nous avons créé un script permettant d'effectuer la sauvegarde.
 #### Rsync 
 Le service Rsync permet de faire des transferts de fichier sur des serveurs distants, ce qui va nous permettre de sauvegarder les données des serveurs sur notre serveur de sauvegarde **Save.inline.lab**. Ce serveur servira de serveur de stockage ainsi que d’exécutant des scripts de sauvegarde.
 Le script qui sera executé sera : 
 
-    ???
+	#!/bin/bash
+	#Exemple : Backup de Var Log vers une machine distante
+
+	#Récupération de la date dans la variable date
+
+	date=`date +%y%m%d`
+
+	#Ce que l'on souhaite sauvegarder
+
+	backuptarget="/var/log"
+
+	#IP de la machine distante sur laquelle on souhaite sauvegarder
+
+	iptarget="192.168.10.16" #IP du serveur de sauvegarde
+
+	#Dossier distant dans lequel nous souhaitons sauvegarder
+
+	distfolder="/mnt/databackup"
+
+	#Dossier local dans lequel nous souhaitons sauvegarder
+
+	localfolder="/mnt/databackupdist"
+
+	#Dossier temporaire ou l'archive est placée temporairement
+
+	tmparchive="/tmp/backup"
+
+	#Nom de la backup avec la date
+
+	nombackup="backup_$date.tar.gz"
+
+	echo "Création de l'archive $nombackup"
+
+	#On se déplace dans le dossier temporaire où l'archive sera créée
+
+	cd $tmparchive
+
+	#On créé l'archive du dossier ciblé avec le nom daté
+
+	sudo tar -czvf $nombackup $backuptarget
+
+	#On synchronise l'archive créée vers le dossier local ou distant (selon choix)
+
+	rsync -avz $tmparchive/$nombackup $iptarget:$distfolder
+
+
+Ce script s'éxecute depuis toutes les machines clientes que l'on souhaite sauvegarder.
+
+Il sauvegarde un répertoire donné vers le serveur de sauvegarde : 
+il créé une archive du répertoire, puis il le synchronise vers la machine distante.
+
 #### Crontab
 **Crontab** est un service qui pemet d'effectuer des taches a intervalle régulier notamment lancer des scripts. C'est pour cela que nous allons l'utiliser pour executer notre processus de sauvegarde quotidien.
 Tout d'abord il faut installer Crontab, étant donné que nous sommes sur Centos 7, nous l'installons grace à la commande :
