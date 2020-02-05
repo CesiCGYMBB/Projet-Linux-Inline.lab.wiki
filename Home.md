@@ -40,7 +40,7 @@ Vous retrouverez dans l'ordre :
  DNS-DHCP.inline.lab	| DNS/DHCP 		|1 vCPU  | 2Go  |20 Go |1 (LAN)		|
  WordPress.inline.lab 	| Web			|1 vCPU  | 2Go  |20 Go |1 (LAN)		|
  PFSense.inline.lab	| Pare-Feu		|1 vCPU  | 2Go  |20 Go |2 (DMZ/LAN)	| 
- BBD.inline.lab		| Base de Données|1 vCPU  | 2Go  |20 Go |1 (LAN) |	
+ BDD.inline.lab		| Base de Données|1 vCPU  | 2Go  |20 Go |1 (LAN) |	
  IPA.inline.lab		| Annuaire|1 vCPU  | 2Go  |20 Go |1 (LAN) |	
  Centreon.inline.lab		| Supervision|1 vCPU  | 2Go  |20 Go |1 (LAN) |	
  Save.inline.lab		| Sauvegarde|1 vCPU  | 2Go  |20 Go (OS) + 100 Go (Sauvegarde) |1 (LAN) |	
